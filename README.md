@@ -1,6 +1,6 @@
-# All Allurel Apparel Private Limited – Next.js website
+# Kalpaman Fashion Private Limited – Next.js website
 
-Next.js 14 (App Router) + React 18 + Framer Motion. Static content, no database.
+Next.js 14 (App Router) + React 18 + GSAP. Products, categories, banners, orders and settings come from the Kalpaman backend API (`API_URL`).
 
 ## Run it
 ```bash
@@ -12,7 +12,7 @@ Needs Node.js 18.17 or newer.
 
 ## Folder structure
 ```
-allurel-nextjs/
+kalpaman-website/
 ├─ public/images/            img1.jpg … img23 (logo, banners, products, patterns)
 ├─ src/
 │  ├─ app/
@@ -40,6 +40,15 @@ allurel-nextjs/
 - **Photos:** replace any file in `public/images/` keeping the same name (img1–img23).
 - **Colours:** variables at the top of `src/styles/globals.css`.
 
-## Deploy
-Push to GitHub and import the repo on vercel.com (zero configuration).
-# allurelwebsite
+## Environment variables
+Copy `.env.example` to `.env.local` for local work. On the server set:
+- `API_URL` - the live backend, ending in `/api/v1`
+- `SITE_URL` - the site's public address (used in the sitemap, robots.txt and link previews)
+- `INTERNAL_PROXY_SECRET` - the same value as the backend's
+
+## Deploy (Render)
+Create a Web Service from this repository:
+- Build command: `npm install && npm run build`
+- Start command: `npm start`
+- Add the environment variables above.
+# kalpman_website
