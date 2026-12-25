@@ -1,14 +1,6 @@
-import Visit from "@/components/sections/Visit";
+import { permanentRedirect } from "next/navigation";
 
-export const metadata = {
-  title: "Visit Us | All Allurel",
-  description: "Find All Allurel contact details and store information.",
-};
-
+// Store location now lives on the contact page.
 export default function VisitPage() {
-  return (
-    <main>
-      <Visit showEnquiry />
-    </main>
-  );
+  permanentRedirect("/contact");
 }

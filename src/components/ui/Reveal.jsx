@@ -1,18 +1,22 @@
 "use client";
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import { enter, motionOK, useGSAP } from "@/lib/motion";
 
-/** Fades and slides content up when it scrolls into view. */
-export default function Reveal({ as = "div", children, className = "", delay = 0, y = 40, ...rest }) {
-  const Tag = motion[as];
+/** Fades and slides content up when it scrolls into view (GSAP ScrollTrigger). */
+export default function Reveal({ as: Tag = "div", children, className = "", delay = 0, y = 40, ...rest }) {
+  const ref = useRef(null);
+  useGSAP(() => {
+    if (!motionOK()) return;
+    enter(ref.current, {
+      y,
+      delay,
+      duration: 1,
+      ease: "expo.out",
+      scrollTrigger: { trigger: ref.current, start: "top 92%", once: true },
+    });
+  });
   return (
-    <Tag
-      className={className}
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "0px 0px -8% 0px" }}
-      transition={{ duration: 0.9, delay, ease: [0.22, 1, 0.36, 1] }}
-      {...rest}
-    >
+    <Tag ref={ref} className={className} data-anim="" {...rest}>
       {children}
     </Tag>
   );

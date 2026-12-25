@@ -51,4 +51,3 @@ Create a Web Service from this repository:
 - Build command: `npm install && npm run build`
 - Start command: `npm start`
 - Add the environment variables above.
-# kalpman_website

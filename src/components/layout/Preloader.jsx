@@ -11,8 +11,8 @@ export default function Preloader() {
   }, []);
   return (
     <div id="pre" className={gone ? "gone" : ""} aria-hidden="true">
-      <Image src="/images/img2.png" alt="" width={120} height={120} priority />
-      <span>{site.name}</span>
+      <Image src="/images/kalpaman-logo.png" alt="" width={120} height={120} priority />
+      <span>{site.logoName}</span>
       <i />
     </div>
   );

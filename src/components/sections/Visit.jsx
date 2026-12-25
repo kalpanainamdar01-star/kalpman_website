@@ -29,7 +29,7 @@ export default function Visit({ showEnquiry = false, showMap = true }) {
           <Reveal className="visit-map" delay={0.15}>
             <iframe
               className="map"
-              title="Map of Bhandup, Mumbai"
+              title={`Map: ${site.address}`}
               src={site.mapEmbedUrl}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
