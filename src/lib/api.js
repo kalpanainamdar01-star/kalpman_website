@@ -1,7 +1,11 @@
 // Server-side client for the Kalpaman Fashion REST API. Only import this from server code
 // (server components and route handlers): it can carry the shopper's access token.
 
-export const API_URL = (process.env.API_URL || "http://localhost:5000/api/v1").replace(/\/+$/, "");
+// API_URL in the environment wins. Without it, a production build uses the live backend on Render and
+// `next dev` uses the backend running on this computer.
+const LIVE_API = "https://kalpman-backend-1.onrender.com/api/v1";
+const LOCAL_API = "http://localhost:5000/api/v1";
+export const API_URL = (process.env.API_URL || (process.env.NODE_ENV === "production" ? LIVE_API : LOCAL_API)).replace(/\/+$/, "");
 
 /**
  * Calls the backend and unwraps its `{ success, data, meta, error }` envelope.

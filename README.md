@@ -42,7 +42,7 @@ kalpaman-website/
 
 ## Environment variables
 Copy `.env.example` to `.env.local` for local work. On the server set:
-- `API_URL` - the live backend, ending in `/api/v1`
+- `API_URL` - the live backend: `https://kalpman-backend-1.onrender.com/api/v1` (used by default in production builds when not set)
 - `SITE_URL` - the site's public address (used in the sitemap, robots.txt and link previews)
 - `INTERNAL_PROXY_SECRET` - the same value as the backend's
 
